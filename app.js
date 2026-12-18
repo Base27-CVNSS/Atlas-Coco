@@ -28,7 +28,7 @@ function drill(i){
 }
 function exportPairs(){csv('Atlas-Coco-doi-chieu',[['PMID','DOI','Nhóm','Mã dòng','Chi theo nguồn','Tên theo bài','Nguồn phân lập','Môi trường thử','Nơi lưu hoặc cung cấp','Phả hệ','Nguồn bổ sung','Ghi chú bài'],...keys.flatMap(i=>observations(i).map(r=>[R[i][8],R[i][7],K[i][1],r.code||'',r.genus,r.taxon,r.isolation,r.medium,r.provider,r.lineage,DB.support[r.code]?.[1]||'',K[i][3]]))])}
 function study(i){let k=K[i];pop((k?'<small>'+country[k[0]][0]+' · Nhóm '+k[1]+'</small><h2>'+(k[2]||'Chưa gán mã')+'</h2>'+drill(i)+'<p>'+k[3]+'</p>':'<h2>'+esc(W[i]||'Tài liệu nền')+'</h2>')+apa(i))}
-function citePaper(){pop('<h2>Trích dẫn bản thảo</h2><p>Ngo, L. (2026). <i>Cellulose vi khuẩn từ nước dừa và nata de coco: Tổng quan hệ thống ở cấp tóm tắt và bản đồ bằng chứng</i> (Phiên bản 1.2) [Preprint]. GitHub. '+a('https://github.com/Base27-CVNSS/Atlas-Coco','https://github.com/Base27-CVNSS/Atlas-Coco')+'</p>')}
+function citePaper(){pop('<h2>Trích dẫn bản thảo</h2><p>Ngo, L. (2026). <i>Cellulose vi khuẩn từ nước dừa và nata de coco: Tổng quan hệ thống ở cấp tóm tắt và bản đồ bằng chứng</i> (Phiên bản 1.3) [Preprint]. GitHub. '+a('https://github.com/Base27-CVNSS/Atlas-Coco','https://github.com/Base27-CVNSS/Atlas-Coco')+'</p>')}
 function download(file,data,type='text/csv;charset=utf-8'){
  const el=document.createElement('a');el.href=URL.createObjectURL(new Blob([data],{type}));el.download=file;el.click();setTimeout(()=>URL.revokeObjectURL(el.href),2000)
 }
@@ -126,3 +126,36 @@ function renderRefs(){
 $('rq').oninput=$('bucket').onchange=renderRefs
 renderRefs()
 function bibCSV(){csv('Atlas-Coco-APA',[['Tác giả','Năm','Tiêu đề','Tạp chí','Tập','Số','Trang hoặc mã','DOI','PMID','Khớp Crossref','URL','Phân loại'],...refs.map(i=>[...R[i],'https://doi.org/'+R[i][7],W[i]||'Nền'])])}
+
+window.addEventListener('afterprint',()=>document.body.classList.remove('only-ax'))
+const axGroups=[...new Set(mainRows.map(d=>d[9]))].sort((a,b)=>mainRows.filter(d=>d[9]===b).length-mainRows.filter(d=>d[9]===a).length)
+const axPct=(n,total)=>(100*n/total).toFixed(1).replace('.',',')+'%'
+const axTr=arr=>'<tr>'+arr.map(x=>'<td>'+x+'</td>').join('')+'</tr>'
+$('axgroups').innerHTML=[...axGroups,'Tổng'].map(name=>{
+ const rows=mainRows.filter(d=>name==='Tổng'||d[9]===name)
+ return axTr([name==='Tổng'?name:'<i>'+name+'</i>',...['A','B'].map(k=>rows.filter(r=>r[3]===k).length),rows.length,axPct(rows.length,mainRows.length)])
+}).join('')
+$('axlist').innerHTML=axGroups.map(name=>'<div><b><i>'+name+'</i></b> · '+mainRows.filter(d=>d[9]===name).map(btn).join(', ')+'</div>').join('')
+$('axexamples').innerHTML=['AGR60','BCG04','DSS.01','BHN2'].map(c=>{const d=D.find(x=>x[1]===c);return axTr([btn(d),d[4],d[6]])}).join('')
+$('axcounts').innerHTML=axTr([...Object.keys(grades).map(k=>D.filter(d=>d[3]===k).length),D.length])
+const axReferences=[
+ [O[2][5],O[2][6]],[O[1][5],O[1][6]],
+ ['Johnson, J. S., Spakowicz, D. J., Hong, B.-Y., Petersen, L. M., Demkowicz, P., Chen, L., Leopold, S. R., Hanson, B. M., Agresta, H. O., Gerstein, M., Sodergren, E., & Weinstock, G. M. (2019). Evaluation of 16S rRNA gene sequencing for species and strain-level microbiome analysis. Nature Communications, 10, 5029.','https://doi.org/10.1038/s41467-019-13036-1'],
+ [O[8][5],O[8][6]],
+ ['Oren, A., Arahal, D. R., Göker, M., Moore, E. R. B., Rosselló-Móra, R., & Sutcliffe, I. C. (2023). International code of nomenclature of prokaryotes. Prokaryotic code (2022 revision). International Journal of Systematic and Evolutionary Microbiology, 73(5a), 005585.','https://doi.org/10.1099/ijsem.0.005585'],
+ [R[8][0]+' (2024). '+R[8][2]+'. International Journal of Food Microbiology, 414, 110620.','https://doi.org/'+R[8][7]]]
+$('axrefs').innerHTML=axReferences.map(([t,url])=>'<p>'+esc(t)+' '+a(url,url.includes('doi.org')?url:'Hồ sơ ↗')+'</p>').join('')
+function annexCSV(){
+ const out=[['Bảng','Phạm vi','Chỉ tiêu','Giá trị','Đơn vị']]
+ document.querySelectorAll('#phu-luc table').forEach(table=>{
+  const tb=table.caption.textContent.split(' · ')[0],h=Array.from(table.tHead.rows[0].cells,x=>x.textContent)
+  for(const row of table.tBodies[0].rows){
+   let start=tb==='Bảng A3'?0:1
+   for(let j=start;j<h.length;j++){
+    const v=row.cells[j].textContent
+    out.push([tb,start?row.cells[0].textContent:'Phụ lục mở rộng',h[j],v,v.endsWith('%')?'%':tb==='Bảng A1'?'Mã dòng':tb==='Bảng A3'?'Hồ sơ':tb==='Bảng A4'&&j===1?'Quy mô chưa loại trùng':tb==='Bảng A5'?'Chi':'Mô tả'])
+   }
+  }
+ })
+ csv('Atlas-Coco-Phu-luc-A',out)
+}

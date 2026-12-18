@@ -29,3 +29,34 @@ details{border:1px solid var(--stroke);border-radius:8px;padding:16px;margin:16p
 .finding{border-left:3px solid #b58c48;padding:20px 24px;background:#f6f7fc;break-inside:avoid}
 .finding p{margin:0 0 14px}.finding>a{font:500 14px 'Be Vietnam Pro',system-ui,sans-serif}
 @media(max-width:620px){.micro th,.micro td{padding:8px 5px}.micro th{font-size:12px}.finding{padding:15px}article{font-size:17px}.toc{font-size:14px}h3{font-size:23px}.hero aside{gap:7px}}
+
+#phu-luc{border-top:2px solid var(--ink);padding-top:25px}
+.axpage{max-width:940px;margin:35px auto 55px;font:16px/1.62 "Be Vietnam Pro",sans-serif;color:#26395d}
+.axhead{display:flex;justify-content:space-between;font-size:11px;letter-spacing:1.2px;color:#826126;border-bottom:1px solid #d6bc86;padding-bottom:9px;margin-bottom:21px}
+.axlead{font:18px/1.7 Lora,serif}.axmind{margin:25px 0}.axmind figcaption,.axtable caption{font-weight:600;color:var(--ink);text-align:left;padding:7px 0 11px;font-size:15px}.axroot{margin:6px auto 0;background:#203963;max-width:550px;color:#fff;text-align:center;padding:15px;border-radius:9px;font-weight:600}
+.axfork{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;position:relative;padding-top:40px}
+.axfork:before,.axfork:after{content:"";position:absolute;top:0;left:50%;height:20px;border-left:2px solid #acbedc}
+.axfork:after{left:calc(25% - 7px);right:calc(25% - 7px);top:20px;border-top:2px solid #acbedc;border-right:2px solid #acbedc}
+.axbranch{--accent:#345398;--tint:#edf2fc;display:flex;flex-direction:column;min-width:0}
+.axbranch+.axbranch{--accent:#266963;--tint:#ecf7f4}
+.axbranch h3,.axend{text-align:center;color:var(--accent);background:var(--tint);padding:13px 8px;margin:0!important;border-radius:8px}
+.axbranch h3 i{font-size:.78em;margin-left:6px}.axbranch dl{border-left:1px solid var(--accent);padding-left:20px;margin:0 0 0 16px;flex:1;padding-bottom:14px}
+.axbranch dt{font-weight:600;position:relative;color:var(--accent);margin-top:14px}
+.axbranch dt:before{content:"";position:absolute;left:-20px;width:15px;top:.8em;border-top:1px solid var(--accent)}
+.axbranch dd{margin:3px 0 0;font-size:15px}.axend{font-size:.9em}.axend strong{display:block;font:600 1.5em Lora,serif}
+.axrule{background:#fbf6eb;border-left:3px solid #bc9852;padding:14px 18px;margin-top:18px}.axnote{font-size:14px;color:#425370;line-height:1.6}
+.axtable{overflow:auto;margin:15px 0}.axtable table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5}.axtable th,.axtable td{padding:9px 12px;border-bottom:1px solid var(--stroke);text-align:left}.axtable th{font-weight:600;background:#eaf0fa}.axtable tbody tr:last-child:not(#axexamples tr){background:#f5f7fb;font-weight:600}
+#axlist{font-size:14px;line-height:1.9}#axrefs{font-size:12px;overflow-wrap:anywhere}#axrefs p{margin:6px 0;padding-left:16px;text-indent:-16px}.axsources{font-size:20px;margin:18px 0 7px!important}
+@media screen and (max-width:740px){.axfork{display:block;border-left:2px solid #b4c4df;padding:0 0 0 13px;margin-left:6px}.axbranch{padding-top:16px}.axfork:before,.axfork:after{display:none}.axhead{letter-spacing:0;font-size:10px}.axtable table{font-size:12px}.axtable th,.axtable td{padding:8px 6px;overflow-wrap:anywhere}.axtable table{min-width:330px}#axcounts td{min-width:52px}.ax-tools button{font-size:12px}nav{gap:8px}nav a{font-size:12px}}
+@media print{
+body.only-ax main>*:not(#phu-luc),body.only-ax header,.ax-tools{display:none!important}
+body.only-ax,body.only-ax main,#phu-luc{border:0;padding:0;margin:0;width:100%;max-width:none}
+#phu-luc{display:block!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.axpage{break-before:page;font-size:10pt;line-height:1.46;margin:0;padding:0;max-width:none}
+.only-ax .axpage:first-of-type{break-before:auto}
+.axhead{font-size:8pt;margin-bottom:12px}.axpage h2{font-size:20pt;margin:0 0 10px}.axlead{font-size:11pt;line-height:1.52;margin:8px 0}
+.axmind{margin:13px 0}.axbranch h3{font-size:15pt}.axbranch dd,.axnote,#axlist{font-size:9.5pt;line-height:1.5}.axbranch dt{margin-top:12px}.axrule{padding:10px 13px;margin-top:12px}.axnote{margin:9px 0}
+.axtable{overflow:visible;margin:10px 0}.axtable table{font-size:9pt}.axtable td,.axtable th{padding:6px 8px}.axtable caption,.axmind figcaption{font-size:10pt;padding:5px 0}
+#axrefs{font:8.7pt/1.32 Lora,serif}#axrefs p{margin:5px 0}.axsources{font-size:13pt;margin:12px 0 6px!important}
+}
+@media print{#phu-luc #axrefs p{font:8.5pt/1.26 Lora,serif;margin:3px 0}#phu-luc .axpage:last-child .axnote{margin:6px 0}#phu-luc .axpage:last-child .axtable td{padding:4px 7px}}

@@ -11,20 +11,20 @@
 </head>
 <body id="top">
 <header><div class="wrap line"><a href="#top" class="brand"><svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="20" cy="20" r="18"/><ellipse cx="20" cy="20" rx="9" ry="18"/><path d="M2 20h36M5 10Q20 17 35 10M5 30Q20 23 35 30"/><circle cx="29" cy="13" r="4" fill="#bb8c3c" stroke="white"/></svg>Atlas Coco</a>
-<nav><a href="#gis">WebGIS</a><a href="#paper">Bài báo</a><a href="#strains">Chủng</a><a href="#refs">Thư mục</a></nav><button onclick="window.print()">In / PDF</button></div></header>
+<nav><a href="#gis">WebGIS</a><a href="#paper">Bài báo</a><a href="#phu-luc">Phụ lục</a><a href="#strains">Chủng</a><a href="#refs">Thư mục</a></nav><button onclick="window.print()">In / PDF</button></div></header>
 <main class="wrap">
 <div class="hero"><div><div class="eyebrow">Vi sinh vật học thực phẩm &nbsp; / &nbsp; Preprint 01</div>
 <h1>Cellulose vi khuẩn từ nước dừa <br>và <em>nata de coco</em></h1>
 <p class="sub">Tổng quan hệ thống ở cấp tóm tắt và bản đồ bằng chứng</p>
 <p class="by"><b>Long Ngo</b> <span>Phân hiệu ĐHQG-HCM tại tỉnh Bến Tre</span></p>
-</div><aside><b>Bản thảo chưa phản biện</b><p>18 tháng 12, 2026 · v1.2</p><a href="#abstract">Đọc tóm tắt ↓</a> &nbsp; <button class="plain" onclick="citePaper()">Trích dẫn</button></aside></div>
+</div><aside><b>Bản thảo chưa phản biện</b><p>18 tháng 12, 2026 · v1.3</p><a href="#abstract">Đọc tóm tắt ↓</a> &nbsp; <button class="plain" onclick="citePaper()">Trích dẫn</button></aside></div>
 <div class="metrics"><div><b>59</b> <span>Bài đã sàng lọc</span></div><div><b>17</b> <span>Bài được chọn</span></div><div><b>14</b> <span>Bài dùng nước dừa</span></div><div><b>03</b> <span>Bài xác nhận nguồn giống</span></div></div>
 <section id="gis">
 <div class="line"><h2>Bản đồ bằng chứng</h2><div class="tools"><select id="layer" aria-label="Lớp bằng chứng"><option value="">Tất cả nghiên cứu</option><option value="A">A · Cơ chất nước dừa</option><option value="B">B · Nguồn giống</option></select><select id="period" aria-label="Thời kỳ"><option value="0">Mọi năm</option><option value="1">Trước 2020</option><option value="2">2020 – 2023</option><option value="3">2024 – 2026</option></select><button onclick="resetMap()">Đặt lại</button></div></div>
 <div class="mapbox"><div id="map" aria-label="Bản đồ thế giới theo địa chỉ cơ quan tác giả đầu"></div><div class="side"><div class="eyebrow" id="where"></div><select id="nation" aria-label="Chọn quốc gia"><option value="">Tất cả quốc gia</option></select><div id="studies"></div></div></div>
 <div class="line caption"><span><i class="dot"></i> Số bài theo quốc gia của cơ quan tác giả đầu. Điểm đại diện quốc gia được giãn khi thu nhỏ, không phải nơi lấy mẫu.</span><button class="plain" onclick="geo()">↓ GeoJSON theo bộ lọc</button></div>
 </section>
-<div id="paper" class="paper"><aside><div class="toc"><div class="eyebrow">Nội dung</div><a href="#abstract">Tóm tắt</a><a href="#intro">01 &nbsp; Đặt vấn đề</a><a href="#method">02 &nbsp; Phương pháp</a><a href="#result">03 &nbsp; Kết quả</a><a href="#lineage">Chi và mã dòng</a><a href="#microbiota">Hệ vi sinh nước dừa</a><a href="#discussion">04 &nbsp; Thảo luận</a><a href="#closing">05 &nbsp; Kết luận</a><a href="#audit">Nhật ký sàng lọc</a><a href="#strains">Phụ lục mã chủng</a><a href="#refs">Tài liệu tham khảo</a></div></aside>
+<div id="paper" class="paper"><aside><div class="toc"><div class="eyebrow">Nội dung</div><a href="#abstract">Tóm tắt</a><a href="#intro">01 &nbsp; Đặt vấn đề</a><a href="#method">02 &nbsp; Phương pháp</a><a href="#result">03 &nbsp; Kết quả</a><a href="#lineage">Chi và mã dòng</a><a href="#microbiota">Hệ vi sinh nước dừa</a><a href="#discussion">04 &nbsp; Thảo luận</a><a href="#closing">05 &nbsp; Kết luận</a><a href="#phu-luc">Phụ lục A · Chủng và chi</a><a href="#audit">Nhật ký sàng lọc</a><a href="#strains">Phụ lục mã chủng</a><a href="#refs">Tài liệu tham khảo</a></div></aside>
 <article>
 <section id="abstract"><h2>Tóm tắt</h2>
 <p><b>Mục tiêu.</b> Phân biệt hai câu hỏi thường bị gộp khi tra cứu thạch dừa. Vi khuẩn nào đã tạo cellulose trên môi trường chứa nước dừa? Vi khuẩn nào được phân lập từ nước dừa hoặc hệ sản xuất nata và được chứng minh tạo cellulose ở môi trường khác hoặc chưa rõ?</p>
@@ -87,6 +87,69 @@
 
 <p class="caption">Bản thảo dùng công cụ AI hỗ trợ tra cứu, phân loại và biên soạn. Tác giả cần kiểm tra lại toàn văn trước khi nộp tạp chí. Thông tin tài trợ và xung đột lợi ích chưa được tác giả xác nhận. Không có dữ liệu thí nghiệm gốc mới.</p></section>
 </article></div>
+<section id="phu-luc" aria-label="Phụ lục A. Phân biệt chủng và chi">
+<div class="line ax-tools"><small>Phụ lục A · Hướng dẫn đọc số liệu</small><div class="tools"><button onclick="annexCSV()">↓ Bảng thống kê CSV</button><button onclick="document.body.classList.add('only-ax');window.print()">In riêng phụ lục / PDF</button></div></div>
+<div class="axpage">
+<div class="axhead">ATLAS COCO &nbsp; / &nbsp; LONG NGO <span>PHỤ LỤC A &nbsp; · &nbsp; 01</span></div>
+<h2>Chủng và chi khác nhau thế nào?</h2>
+<p class="axlead">Một chủng là một dòng vi sinh vật cụ thể. Chi là bậc phân loại trên loài. Muốn diễn giải đúng số liệu về cellulose vi khuẩn (BC), trước hết cần biết nghiên cứu đếm đối tượng nào.</p>
+<figure class="axmind"><figcaption>Hình A1 · Sơ đồ tư duy về hai cách nghiên cứu hệ vi sinh trong sản xuất nata de coco</figcaption>
+<div class="axroot">Vi sinh vật trong nước dừa và nata de coco</div>
+<div class="axfork">
+<div class="axbranch"><h3>Chủng <i lang="en">strain</i></h3>
+<dl><dt>Đơn vị nghiên cứu</dt><dd>Một dòng bắt nguồn từ một lần phân lập thuần. Mã dòng là nhãn theo dõi trong phòng thí nghiệm hoặc bộ sưu tập.</dd>
+<dt>Ví dụ</dt><dd>Y19, Q2 và JG15 là ba mã được công bố cùng tên loài <i>Komagataeibacter nataicola</i>. Mã khác nhau chưa chứng minh khác biệt di truyền.</dd>
+<dt>Nhận diện bằng cách nào?</dt><dd>Đối chiếu hồ sơ phân lập, mã lưu giữ, phả hệ và kết quả thử của từng dòng. Tách nguồn mẫu khỏi môi trường thử.</dd>
+<dt>Dùng để làm gì?</dt><dd>Truy nguyên nguồn gen, đối chiếu kết quả tạo màng và so sánh các dòng khi phép đo tương thích.</dd></dl>
+<div class="axend"><strong>13 mã dòng</strong>đủ tiêu chí trong tập 17 bài được rà soát</div></div>
+<div class="axbranch"><h3>Chi <i lang="en">genus</i></h3>
+<dl><dt>Đơn vị nghiên cứu</dt><dd>Một bậc phân loại có thể gồm một hoặc nhiều loài. Mỗi loài có thể bao gồm nhiều chủng.</dd>
+<dt>Ví dụ</dt><dd><i>Komagataeibacter</i> là chi. <i>K. nataicola</i> và <i>K. xylinus</i> là hai loài trong chi đó. <i>Meyerozyma</i> là một chi nấm.</dd>
+<dt>Nhận diện bằng cách nào?</dt><dd>Phân tích trình tự chỉ thị (amplicon) giúp mô tả quần xã. Kết quả cấp chi thường chưa đủ để xác định chủng hoặc thu được giống sống.</dd>
+<dt>Dùng để làm gì?</dt><dd>Mô tả thành phần quần xã, theo dõi biến động sinh thái và tìm mối tương quan với sản lượng BC.</dd></dl>
+<div class="axend"><strong>84 chi</strong>trong khảo sát của Qin và cộng sự (2024)</div></div>
+</div>
+<div class="axrule"><b>Không cộng số chủng với số chi.</b> Một chi có thể chứa nhiều chủng. Cộng hai cấp sẽ trộn đơn vị đếm và có thể tính trùng cùng một đối tượng.</div>
+</figure>
+<p class="axnote">Ví dụ đọc tên khoa học: <i>Komagataeibacter</i> (chi) → <i>Komagataeibacter nataicola</i> (loài) → <i>Komagataeibacter nataicola</i> Y19 (chủng). Mã Y19 được viết đứng, không in nghiêng.</p>
+<p class="axnote">Cơ sở thuật ngữ: Oren và cộng sự (2023), Johnson và cộng sự (2019). Xem tài liệu ở trang A3.</p>
+<p class="axnote">Long Ngo · Phân hiệu ĐHQG-HCM tại tỉnh Bến Tre · 2026 · CC BY-NC 4.0</p>
+</div>
+<div class="axpage">
+<div class="axhead">ATLAS COCO &nbsp; / &nbsp; LONG NGO <span>PHỤ LỤC A &nbsp; · &nbsp; 02</span></div>
+<h2>Từ số bài đến số mã dòng</h2>
+<p class="axlead">Trong 17 bài được chọn, 13 bài có mã phù hợp và 4 bài chưa truy được mã. Hai bài ghi hai mã mỗi bài, tạo thành 15 cặp bài – mã. AGR60 và MSKU 12 mỗi mã lặp lại ở một bài khác. Gộp hai lượt lặp còn <b>13 mã khác nhau</b>.</p>
+<div class="axtable"><table><caption>Bảng A1 · Mã tạo BC theo tên chi trong bài gốc</caption>
+<thead><tr><th>Chi vi khuẩn</th><th>A</th><th>B</th><th>Tổng mã</th><th>Tỷ trọng</th></tr></thead>
+<tbody id="axgroups"></tbody></table></div>
+<p class="axnote">A = ghi nhận tạo BC trên nền nước dừa. B = có nguồn phân lập liên quan đến nước dừa hoặc nata, tạo BC trên nền khác. Tỷ trọng tính trên 13 mã, làm tròn một chữ số thập phân. Đây là cấu trúc tập mã, không đo mật độ vi sinh vật.</p>
+<div id="axlist"></div>
+<p class="axnote">Tên chi của ATCC 23769 theo bài năm 2013 là <i>Acetobacter</i>. <a href="https://www.dsmz.de/collection/catalogue/details/culture/DSM-46602">DSMZ</a> ghi <i>Komagataeibacter hansenii</i> DSM 46602 cho cùng chủng. Trong bốn bài chưa truy được mã có thêm tên chi <i>Gluconacetobacter</i>. Vì vậy, toàn bộ 17 bài có 4 tên chi của tác nhân đủ tiêu chí, còn bảng mã có 3.</p>
+<div class="axtable"><table><caption>Bảng A2 · Ba trường cần ghi độc lập</caption><thead><tr><th>Mã dòng</th><th>Nguồn phân lập</th><th>Môi trường thử BC</th></tr></thead><tbody id="axexamples"></tbody></table></div>
+<p class="axnote">BHN2 thuộc nguồn bổ sung. C30 dẫn xuất từ MSKU 12 nên hai mã không đại diện hai lần phân lập. <a href="https://lpsn.dsmz.de/species/gluconacetobacter-nataicola">LMG 1536<sup>T</sup></a> minh họa chủng chuẩn danh pháp có nhiều mã lưu giữ. Ký hiệu T không cho biết hiệu suất tạo màng.</p>
+<div class="axtable"><table><caption>Bảng A3 · Trạng thái của toàn bộ danh mục mở rộng</caption><thead><tr><th>A · Nền dừa</th><th>B · Nguồn dừa</th><th>C · Thiếu dữ liệu</th><th>D · Âm tính</th><th>E · Mâu thuẫn</th><th>Tổng</th></tr></thead><tbody id="axcounts"></tbody></table></div>
+<p class="axnote">52 hồ sơ đã gồm 13 mã của Bảng A1. ITDI 2.1 và PA 2.2 là ví dụ nhóm B bổ sung. RZS01 thuộc C vì chưa đủ chứng cứ về mối liên hệ với dừa. Âm tính chỉ áp dụng cho phép thử được báo cáo.</p>
+</div>
+<div class="axpage">
+<div class="axhead">ATLAS COCO &nbsp; / &nbsp; LONG NGO <span>PHỤ LỤC A &nbsp; · &nbsp; 03</span></div>
+<h2>Vì sao không thể cộng 228 với 84?</h2>
+<p class="axlead">Con số 228 có thể tái lập bằng cách cộng quy mô ba nguồn. Đây là một cách đối chiếu số học. Chưa có danh sách từng dòng để kiểm tra trùng lặp, nguồn mẫu và khả năng tạo BC.</p>
+<div class="axtable"><table><caption>Bảng A4 · Một cách tái lập con số 228 trong sơ đồ đề xuất</caption>
+<thead><tr><th>Nguồn</th><th>Số ghi nhận</th><th>Phạm vi</th></tr></thead>
+<tbody><tr><td>Flores &amp; Sanchez (1987)</td><td>32</td><td>Dòng phân lập từ dịch giống nata.</td></tr>
+<tr><td>Bernardo và cộng sự (1998)</td><td>38</td><td>Dòng phân lập ở Philippines, trong đó hai mã được mô tả sâu.</td></tr>
+<tr><td>Liu (2016)</td><td>158</td><td>Quy mô bộ sưu tập, gồm 144 dòng tinh sạch và 14 dòng lưu sẵn tính theo hiệu số.</td></tr>
+<tr><td>Tổng quy mô</td><td>228</td><td>32 + 38 + 158. Chưa loại trùng giữa nguồn.</td></tr></tbody></table></div>
+<p class="axnote">Nếu chỉ lấy 144 dòng tinh sạch trong nguồn Liu, tổng thô là 214. Không cộng thêm 144 vào 158. Cả hai phép tính đều chưa xác nhận số chủng tạo BC độc lập.</p>
+<div class="axtable"><table><caption>Bảng A5 · Quần xã nước dừa tiền lên men tự nhiên, Qin và cộng sự (2024)</caption>
+<thead><tr><th>Nhóm</th><th>Chi tiềm năng</th><th>Chi có tương quan có ý nghĩa</th><th>Tỷ lệ trong nhóm</th></tr></thead>
+<tbody><tr><td>Vi khuẩn</td><td>52</td><td>8</td><td>15,4%</td></tr><tr><td>Nấm</td><td>32</td><td>6</td><td>18,8%</td></tr><tr><td>Toàn quần xã khảo sát</td><td>84</td><td>14</td><td>16,7%</td></tr></tbody></table></div>
+<p class="axnote">Trong 5 tháng khảo sát, 14 trong 84 chi có tương quan có ý nghĩa với sản lượng BC ở ba chủng <i>K. nataicola</i>. Tương quan chưa chứng minh nhân quả. 52 chi vi khuẩn ở đây và 52 hồ sơ ở Bảng A3 chỉ trùng trị số.</p>
+<div class="axrule"><b>228 + 84 không cho ra 312 chủng.</b> Hãy báo cáo riêng quy mô bộ sưu tập, số mã đã đối chiếu và số chi trong quần xã. Không suy ra hơn 300 chủng độc lập hay xếp hạng năng suất quốc gia từ các tổng này.</div>
+<h3 class="axsources">Tài liệu đối chiếu</h3><div id="axrefs"></div>
+</div>
+</section>
+
 <section id="audit"><div class="line"><h2>Nhật ký sàng lọc</h2><button onclick="auditCSV()">↓ 59 quyết định · CSV</button></div><details><summary>Xem PMID, bài báo và lý do chọn hoặc loại</summary><div id="log"></div></details></section>
 <section id="strains"><small>Phụ lục mở rộng</small><div class="line"><h2>Danh mục mã chủng</h2><button onclick="strainCSV()">↓ CSV đã lọc</button></div>
 <p>52 hồ sơ gồm 13 mã tạo BC của tập chính và 39 mã khác. Trong toàn phụ lục, 18 mã thuộc A, 6 thuộc B, 17 thiếu bằng chứng, 9 âm tính trong phép thử và 2 có mâu thuẫn mã. Không coi cả 52 hồ sơ là chủng dương tính.</p>
