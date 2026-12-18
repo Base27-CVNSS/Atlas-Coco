@@ -16,7 +16,7 @@ function short(i){
 function link(i){return '<button class="inline" onclick="study('+i+')">'+short(i)+'</button>'}
 function pop(body){$('info').innerHTML=body;if(!$('modal').open)$('modal').showModal();$('modal').scrollTop=0}
 function study(i){let k=K[i];pop((k?'<small>'+country[k[0]][0]+' · Nhóm '+k[1]+'</small><h2>'+(k[2]||'Chưa gán mã')+'</h2><p>'+k[3]+'</p>':'<h2>'+esc(W[i]||'Tài liệu nền')+'</h2>')+apa(i))}
-function citePaper(){pop('<h2>Trích dẫn bản thảo</h2><p>Ngo, L. (2026). <i>Cellulose vi khuẩn từ nước dừa và nata de coco: Tổng quan hệ thống ở cấp tóm tắt và bản đồ bằng chứng</i> (Phiên bản 1.0) [Preprint]. GitHub. '+a('https://github.com/Base27-CVNSS/Atlas-Coco','https://github.com/Base27-CVNSS/Atlas-Coco')+'</p>')}
+function citePaper(){pop('<h2>Trích dẫn bản thảo</h2><p>Ngo, L. (2026). <i>Cellulose vi khuẩn từ nước dừa và nata de coco: Tổng quan hệ thống ở cấp tóm tắt và bản đồ bằng chứng</i> (Phiên bản 1.1) [Preprint]. GitHub. '+a('https://github.com/Base27-CVNSS/Atlas-Coco','https://github.com/Base27-CVNSS/Atlas-Coco')+'</p>')}
 function download(file,data,type='text/csv;charset=utf-8'){
  const el=document.createElement('a');el.href=URL.createObjectURL(new Blob([data],{type}));el.download=file;el.click();setTimeout(()=>URL.revokeObjectURL(el.href),2000)
 }
