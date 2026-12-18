@@ -15,8 +15,20 @@ function short(i){
 }
 function link(i){return '<button class="inline" onclick="study('+i+')">'+short(i)+'</button>'}
 function pop(body){$('info').innerHTML=body;if(!$('modal').open)$('modal').showModal();$('modal').scrollTop=0}
-function study(i){let k=K[i];pop((k?'<small>'+country[k[0]][0]+' · Nhóm '+k[1]+'</small><h2>'+(k[2]||'Chưa gán mã')+'</h2><p>'+k[3]+'</p>':'<h2>'+esc(W[i]||'Tài liệu nền')+'</h2>')+apa(i))}
-function citePaper(){pop('<h2>Trích dẫn bản thảo</h2><p>Ngo, L. (2026). <i>Cellulose vi khuẩn từ nước dừa và nata de coco: Tổng quan hệ thống ở cấp tóm tắt và bản đồ bằng chứng</i> (Phiên bản 1.1) [Preprint]. GitHub. '+a('https://github.com/Base27-CVNSS/Atlas-Coco','https://github.com/Base27-CVNSS/Atlas-Coco')+'</p>')}
+function named(i){return K[i][2]?K[i][2].split(', ').map(c=>D.find(d=>d[1]===c)):[]}
+function btn(d){return '<button class="inline" onclick="strain('+D.indexOf(d)+')">'+esc(d[1])+'</button>'}
+function observations(i){
+ const rows=named(i)
+ if(rows.length)return rows.map(d=>({code:d[1],taxon:d[2],genus:d[9],isolation:d[4],medium:DB.media[i],provider:d[7],lineage:d[8]}))
+ const [t,o]=DB.uncoded[i]
+ return [{code:null,taxon:t,genus:t.split(' ')[0],isolation:o,medium:DB.media[i],provider:i==12?'Đại học Chiang Mai':'',lineage:''}]
+}
+function drill(i){
+ return '<p><b>Môi trường thử</b><br>'+DB.media[i]+'</p>'+observations(i).map(r=>'<p><i>'+r.taxon+'</i> · '+(r.code?btn(D.find(d=>d[1]===r.code)):'Chưa truy được mã')+'<br>Nguồn phân lập: '+r.isolation+(r.provider?'<br>Nơi cung cấp hoặc lưu giữ: '+r.provider:'')+(r.lineage?'<br>Phả hệ: '+r.lineage:'')+'</p>').join('')
+}
+function exportPairs(){csv('Atlas-Coco-doi-chieu',[['PMID','DOI','Nhóm','Mã dòng','Chi theo nguồn','Tên theo bài','Nguồn phân lập','Môi trường thử','Nơi lưu hoặc cung cấp','Phả hệ','Nguồn bổ sung','Ghi chú bài'],...keys.flatMap(i=>observations(i).map(r=>[R[i][8],R[i][7],K[i][1],r.code||'',r.genus,r.taxon,r.isolation,r.medium,r.provider,r.lineage,DB.support[r.code]?.[1]||'',K[i][3]]))])}
+function study(i){let k=K[i];pop((k?'<small>'+country[k[0]][0]+' · Nhóm '+k[1]+'</small><h2>'+(k[2]||'Chưa gán mã')+'</h2>'+drill(i)+'<p>'+k[3]+'</p>':'<h2>'+esc(W[i]||'Tài liệu nền')+'</h2>')+apa(i))}
+function citePaper(){pop('<h2>Trích dẫn bản thảo</h2><p>Ngo, L. (2026). <i>Cellulose vi khuẩn từ nước dừa và nata de coco: Tổng quan hệ thống ở cấp tóm tắt và bản đồ bằng chứng</i> (Phiên bản 1.2) [Preprint]. GitHub. '+a('https://github.com/Base27-CVNSS/Atlas-Coco','https://github.com/Base27-CVNSS/Atlas-Coco')+'</p>')}
 function download(file,data,type='text/csv;charset=utf-8'){
  const el=document.createElement('a');el.href=URL.createObjectURL(new Blob([data],{type}));el.download=file;el.click();setTimeout(()=>URL.revokeObjectURL(el.href),2000)
 }
@@ -72,7 +84,7 @@ $('layer').onchange=$('period').onchange=()=>{if(!$('nation').value)extent();ren
 window.addEventListener('resize',()=>{map.invalidateSize();if(!$('nation').value)extent()})
 resetMap()
 function geo(){
- let features=filtered.map(i=>{let [k,g,c,n]=K[i],[name,lat,lng]=country[k];return {type:'Feature',geometry:{type:'Point',coordinates:[lng,lat]},properties:{country:name,ISO3:k,spatialUnit:'First author affiliation country, illustrative point',PMID:R[i][8],doi:R[i][7],year:R[i][1],level:g,codes:c,note:n}}})
+ let features=filtered.map(i=>{let [k,g,c,n]=K[i],[name,lat,lng]=country[k];return {type:'Feature',geometry:{type:'Point',coordinates:[lng,lat]},properties:{country:name,ISO3:k,spatialUnit:'First author affiliation country, illustrative point',PMID:R[i][8],doi:R[i][7],year:R[i][1],level:g,codes:c,observations:observations(i),note:n}}})
  download('Atlas-Coco.geojson',JSON.stringify({type:'FeatureCollection',features},null,2),'application/geo+json')
 }
 const grades={A:'BC trên nền nước dừa',B:'BC và nguồn giống liên quan dừa',C:'Thiếu bằng chứng',D:'Âm tính trong phép thử',E:'Mâu thuẫn mã'}
@@ -81,19 +93,25 @@ function old(i){let s=O[i];return '<p class="reference">['+i+'] '+esc(s[5])+' '+
 function oldRef(i){pop('<h2>'+O[i][3]+'</h2><p>'+O[i][4]+'</p>'+old(i))}
 $('extra').innerHTML=O.slice(1).map((s,i)=>old(i+1)).join('')
 function matches(c){return keys.filter(i=>K[i][2].split(', ').includes(c))}
+const mainRows=D.filter(d=>matches(d[1]).length)
+for(let name of [...new Set(D.map(d=>d[9]))].sort())$('genus').add(new Option(name,name))
+$('genusSummary').innerHTML=[...new Set(mainRows.map(d=>d[9]))].sort((a,b)=>mainRows.filter(d=>d[9]==b).length-mainRows.filter(d=>d[9]==a).length).map(name=>{
+ const group=mainRows.filter(d=>d[9]==name)
+ return '<div style="padding:14px 0;border-top:1px solid #cbd4e5"><b><i>'+name+'</i> · '+group.length+' mã</b>'+['A','B'].map(g=>{const part=group.filter(d=>d[3]==g);return part.length?'<div>'+g+' ('+part.length+') &nbsp; '+part.map(btn).join(' &nbsp;·&nbsp; ')+'</div>':''}).join('')+'</div>'
+}).join('')
 function strain(j){
- let [i,c,t,g,o,n]=D[j]
- pop('<small>'+grades[g]+'</small><h2>'+c+'</h2><i>'+t+'</i><p><b>Nguồn hoặc nơi lưu giống</b><br>'+o+'</p><p>'+n+'</p>'+(i>0?'<p>'+O[i][4]+'</p>'+old(i):'')+(c=='BHN2'?old(3):'')+matches(c).map(apa).join(''))
+ let [i,c,t,g,o,n,medium,provider,parent,genus]=D[j]
+ pop('<small>'+g+' · '+grades[g]+'</small><h2>'+c+'</h2><i>'+t+'</i><p><b>Chi theo nguồn</b><br>'+genus+'</p><p><b>Nguồn phân lập</b><br>'+o+'</p><p><b>Môi trường thử</b><br>'+medium+'</p>'+(provider?'<p><b>Nơi cung cấp hoặc lưu giữ</b><br>'+provider+'</p>':'')+(parent?'<p><b>Phả hệ</b><br>'+parent+'</p>':'')+'<p>'+n+'</p>'+(i>0?'<p>'+O[i][4]+'</p>'+old(i):'')+(c=='BHN2'?old(3):'')+(DB.support[c]?a(DB.support[c][1],DB.support[c][0]):'')+(c==='TISTR 1011'?apa(42):'')+matches(c).map(x=>'<p><b>Môi trường thử trong bài</b> · '+DB.media[x]+'</p>'+apa(x)).join(''))
 }
 let chosen=[],refs=[]
 function renderStrains(){
- chosen=D.filter(d=>(!$('grade').value||d[3]==$('grade').value)&&norm(d.join(' ')).includes(norm($('sq').value))).sort((a,b)=>a[3].localeCompare(b[3]))
+ chosen=D.filter(d=>(!$('scope').value||($('scope').value==='main')===mainRows.includes(d))&&(!$('genus').value||d[9]===$('genus').value)&&(!$('grade').value||d[3]==$('grade').value)&&norm(d.join(' ')).includes(norm($('sq').value))).sort((a,b)=>a[3].localeCompare(b[3]))
  $('cards').innerHTML=chosen.map(d=>'<button onclick="strain('+D.indexOf(d)+')"><b>'+d[1]+' ↗</b><i>'+d[2]+'</i><span>'+d[3]+' · '+grades[d[3]]+'</span></button>').join('')
  $('sc').textContent=chosen.length+' / '+D.length+' mã · Chọn để xem nguồn và giới hạn'
 }
-function strainCSV(){csv('Atlas-Coco-Ma',[['Mã','Phân loại','Mức','Nguồn giống','Diễn giải','URL','PMID trong tập chính'],...chosen.map(([i,c,t,g,o,n])=>[c,t,g,o,n,i>0?O[i][6]:'https://doi.org/'+R[-i][7],matches(c).map(j=>R[j][8]).join(', ')])])}
-function clearStrains(){$('grade').value=$('sq').value='';renderStrains()}
-$('sq').oninput=$('grade').onchange=renderStrains
+function strainCSV(){csv('Atlas-Coco-Ma',[['Mã dòng','Chi theo nguồn','Tên theo nguồn','Mức','Nguồn phân lập','Môi trường thử','Nơi lưu hoặc cung cấp','Phả hệ','Diễn giải','URL','PMID trong tập chính','Nguồn bổ sung'],...chosen.map(([i,c,t,g,o,n,m,h,p,z])=>[c,z,t,g,o,m,h,p,n,i>0?O[i][6]:'https://doi.org/'+R[-i][7],matches(c).map(j=>R[j][8]).join(', '),DB.support[c]?.[1]||''])])}
+function clearStrains(){$('genus').value=$('scope').value=$('grade').value=$('sq').value='';renderStrains()}
+$('sq').oninput=$('scope').onchange=$('genus').onchange=$('grade').onchange=renderStrains
 renderStrains()
 $('coverage').textContent=R.length+' tài liệu có PMID và DOI, gồm 17 bài được chọn, 42 bài bị loại và '+(R.length-59)+' tài liệu nền. Đã đối chiếu '+R.filter(r=>r[9]).length+' DOI với tiêu đề qua Crossref ngày 18/12/2026. Chấp nhận DOI trùng chính xác sau khi chuyển về chữ thường và độ tương đồng tiêu đề trên 0,89 theo SequenceMatcher sau khi bỏ thẻ định dạng và ký tự ngoài a–z, 0–9.'
 let restore
